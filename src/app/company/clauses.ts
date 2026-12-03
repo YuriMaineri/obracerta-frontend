@@ -10,6 +10,7 @@ import { notBlankValidator } from '../shared/validators';
 import { CompanyHeader } from './company-header';
 import { CLAUSE_SECTIONS, Clause, ClauseRequest, ClauseType, groupClauses } from './company.model';
 import { CompanyService } from './company.service';
+import { isStackedLayout, revealOnPhone } from '../shared/reveal';
 
 @Component({
   selector: 'app-clauses',
@@ -63,7 +64,7 @@ export class Clauses implements OnInit {
     this.load();
   }
 
-  protected select(clause: Clause): void {
+  protected select(clause: Clause, panel?: HTMLElement): void {
     this.creating.set(false);
     this.saved.set(false);
     this.selectedId.set(clause.id);
@@ -74,15 +75,17 @@ export class Clauses implements OnInit {
       defaultClause: clause.defaultClause,
       sortOrder: clause.sortOrder,
     });
+    revealOnPhone(panel);
   }
 
-  protected startNew(type: ClauseType): void {
+  protected startNew(type: ClauseType, panel?: HTMLElement): void {
     const count = this.clauses().filter((c) => c.type === type).length;
     this.creating.set(true);
     this.saved.set(false);
     this.selectedId.set(null);
     this.activeSection.set(type);
     this.form.reset({ type, title: '', content: '', defaultClause: false, sortOrder: count + 1 });
+    revealOnPhone(panel);
   }
 
   private jumpUntil = 0;
@@ -92,7 +95,10 @@ export class Clauses implements OnInit {
     this.jumpUntil = Date.now() + 800;
     const container = this.list().nativeElement;
     const target = container.querySelector<HTMLElement>(`[data-section="${type}"]`);
-    if (target) container.scrollTo({ top: target.offsetTop - container.offsetTop - 24, behavior: 'smooth' });
+    if (!target) return;
+    // Empilhado (celular), a lista não rola sozinha: quem rola é a página.
+    if (isStackedLayout()) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    else container.scrollTo({ top: target.offsetTop - container.offsetTop - 24, behavior: 'smooth' });
   }
 
   protected onListScroll(): void {

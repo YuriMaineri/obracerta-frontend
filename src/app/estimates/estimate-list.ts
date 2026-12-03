@@ -14,6 +14,7 @@ import {
   formatMoney,
 } from './estimate.model';
 import { EstimateService } from './estimate.service';
+import { revealOnPhone } from '../shared/reveal';
 
 type StatusFilter = 'ALL' | EstimateStatus;
 
@@ -93,8 +94,9 @@ export class EstimateList {
     this.reload$.next();
   }
 
-  protected select(estimate: EstimateSummary): void {
+  protected select(estimate: EstimateSummary, panel?: HTMLElement): void {
     this.selectedId.set(estimate.id);
+    revealOnPhone(panel);
   }
 
   protected open(estimate: EstimateSummary): void {

@@ -24,14 +24,14 @@
           <div class="section" [attr.data-section]="s.type">
             <div class="section-head">
               <h2>{{ s.label }}</h2>
-              <button type="button" class="btn btn-ghost" (click)="startNew(s.type)">
+              <button type="button" class="btn btn-ghost" (click)="startNew(s.type, detail)">
                 <app-icon name="plus" [size]="14" />Nova cláusula
               </button>
             </div>
             <div appBlueprint>
               @for (c of s.items; track c.id) {
-                <div class="clause selectable" [class.selected]="c.id === selectedId()" (click)="select(c)"
-                     tabindex="0" (keydown.enter)="select(c)">
+                <div class="clause selectable" [class.selected]="c.id === selectedId()" (click)="select(c, detail)"
+                     tabindex="0" (keydown.enter)="select(c, detail)">
                   <span class="clause-title">{{ c.title }}</span>
                   <span class="muted default">{{ c.defaultClause ? 'Padrão' : '' }}</span>
                   <span class="clause-content">{{ c.content }}</span>
@@ -46,7 +46,7 @@
     </div>
   </section>
 
-  <aside class="aside">
+  <aside class="aside" #detail>
     <div class="aside-head">
       <span class="kicker">{{ creating() ? 'Nova cláusula' : 'Editar cláusula' }}</span>
       <div class="title">{{ heading() }}</div>

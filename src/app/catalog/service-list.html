@@ -27,13 +27,13 @@
 
       <div class="table-frame" appBlueprint>
         <div class="table-scroll">
-          <table class="table">
+          <table class="table services">
             <thead>
               <tr><th>Serviço</th><th>Unidade</th><th>Rendimento</th><th class="right">Material por unidade</th></tr>
             </thead>
             <tbody>
               @for (s of services(); track s.id) {
-                <tr class="selectable" [class.selected]="s.id === selected()?.id" (click)="select(s)">
+                <tr class="selectable" [class.selected]="s.id === selected()?.id" (click)="select(s, detail)">
                   <td>
                     <div class="name-cell">
                       <span class="name">{{ s.name }}</span>
@@ -55,7 +55,7 @@
     </div>
   </section>
 
-  <aside class="aside">
+  <aside class="aside" #detail>
     @if (selected(); as s) {
       <div class="aside-head">
         <div class="kicker-row">

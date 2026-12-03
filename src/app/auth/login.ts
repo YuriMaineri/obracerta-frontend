@@ -36,8 +36,9 @@ import { AuthService } from './auth.service';
     </div>
   `,
   styles: `
-    .screen { min-height: 100vh; display: grid; place-items: center; padding: 16px; background: var(--color-accent-900); }
-    .card { width: 380px; max-width: 100%; display: flex; flex-direction: column; gap: 16px; padding: 32px; background: var(--color-bg); }
+    .screen { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 380px); place-content: center; padding: 16px; background: var(--color-accent-900); }
+    .card { display: flex; flex-direction: column; gap: 16px; padding: 32px; background: var(--color-bg); }
+    @media (max-width: 600px) { .card { padding: 24px 20px; } }
     .head { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
     .brand { font-family: var(--font-heading); font-weight: 600; font-size: 34px; line-height: 1; }
     .muted { font-size: 13px; }

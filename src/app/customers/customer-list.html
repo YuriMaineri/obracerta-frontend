@@ -37,7 +37,7 @@
           </thead>
           <tbody>
             @for (c of customers(); track c.id) {
-              <tr class="selectable" [class.selected]="c.id === selected()?.id" (click)="select(c)">
+              <tr class="selectable" [class.selected]="c.id === selected()?.id" (click)="select(c, detail)">
                 <td>
                   <div class="customer-cell">
                     <span class="name">{{ c.name }}</span>
@@ -65,7 +65,7 @@
     </div>
   </section>
 
-  <aside class="aside">
+  <aside class="aside" #detail>
     @if (selected(); as c) {
       <div class="aside-head">
         <div class="kicker-row">

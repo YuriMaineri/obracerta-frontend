@@ -28,6 +28,7 @@ export interface MemoryItem {
           Como o preço sugerido foi calculado, serviço por serviço, com os valores atuais do catálogo e de
           <em>Empresa › Preço e mão de obra</em>.
         </p>
+        <p class="muted small swipe-hint">No celular, arraste as tabelas para o lado para ver todos os valores.</p>
 
         @for (item of items(); track $index) {
           <section class="item">
@@ -179,6 +180,11 @@ export interface MemoryItem {
     .table.compact td { height: 40px; padding: 0 12px; }
     .table.compact th { padding: 8px 12px; }
     .table.compact td.name { white-space: normal; }
+    .swipe-hint { display: none; }
+    @media (max-width: 600px) {
+      .swipe-hint { display: block; }
+      .table.compact { display: block; overflow-x: auto; }
+    }
     .table tfoot td { height: 40px; padding: 0 12px; font-weight: 600; border-bottom: 0; }
     .right { text-align: right; }
     .totals .sum { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }

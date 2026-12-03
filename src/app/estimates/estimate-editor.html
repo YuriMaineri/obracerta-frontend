@@ -136,8 +136,8 @@
                 <span class="bullet" [class.from-services]="g.value.materialId != null"
                       [attr.title]="g.value.materialId != null ? 'Trazido dos serviços' : null">•</span>
                 <input formControlName="description" placeholder="Ex.: 4 luminárias 24w 6500k" />
-                <input type="number" min="0" step="any" formControlName="quantity" placeholder="—" />
-                <input type="number" min="0" step="0.01" formControlName="totalPrice" placeholder="—" />
+                <input type="number" min="0" step="any" formControlName="quantity" placeholder="Qtd." aria-label="Quantidade do material" />
+                <input type="number" min="0" step="0.01" formControlName="totalPrice" placeholder="Preço (R$)" aria-label="Preço do material (R$)" />
                 <button type="button" class="btn btn-icon icon-only" aria-label="Remover material" (click)="remove(materials, i)">
                   <app-icon name="x" />
                 </button>

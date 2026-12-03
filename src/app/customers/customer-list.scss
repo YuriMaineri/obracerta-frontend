@@ -74,3 +74,10 @@
 }
 
 .more { font-size: 12px; margin-top: 6px; }
+
+/* Celular: busca numa linha e filtros na outra; tabela com nome e cidade (documento e telefone estão na ficha). */
+@media (max-width: 600px) {
+  .filters { flex-wrap: wrap; }
+  .search { flex-basis: 100%; }
+  .table :is(th, td):is(:nth-child(2), :nth-child(3)) { display: none; }
+}

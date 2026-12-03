@@ -44,6 +44,11 @@ type LineGroup = FormGroup<{
       align-items: center;
     }
     .line.head { font-size: 12px; color: var(--color-neutral-700); }
+    @media (max-width: 600px) {
+      .line { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto 36px; }
+      .line > select { grid-column: 1 / -1; }
+      .line.head { display: none; }
+    }
     .cost { text-align: right; font-size: 14px; }
     .icon-only { border-color: transparent; color: var(--color-neutral-700); }
     .add { align-self: flex-start; }

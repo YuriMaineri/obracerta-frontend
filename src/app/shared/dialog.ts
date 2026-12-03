@@ -27,6 +27,7 @@ import { Icon } from './icon';
       inset: 0;
       z-index: 100;
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       place-items: center;
       padding: 16px;
       background: rgba(43, 43, 45, 0.5);
@@ -50,6 +51,12 @@ import { Icon } from './icon';
     .title { font-family: var(--font-heading); font-weight: 600; font-size: 26px; line-height: 1.1; }
     .close { margin-left: auto; color: var(--color-bg); border-color: transparent; }
     .close:hover { background: rgba(255, 255, 255, 0.1); }
+    @media (max-width: 600px) {
+      .backdrop { padding: 8px; }
+      .box { max-height: calc(100dvh - 16px); }
+      header { padding: 14px 16px; }
+      .title { font-size: 22px; }
+    }
   `,
 })
 export class Dialog {

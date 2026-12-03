@@ -103,3 +103,20 @@
 }
 
 .saved-note { font-size: 13px; color: var(--color-accent-700); }
+
+/* Até 900px: o índice de tipos vira uma faixa que rola para o lado, em cima da lista. */
+@media (max-width: 900px) {
+  .layout { display: flex; flex-direction: column; }
+
+  .index {
+    flex-direction: row;
+    align-items: center;
+    overflow-x: auto;
+    padding: 12px 16px 0;
+    scrollbar-width: none;
+  }
+
+  .index-title, .index-note { display: none; }
+  .index-item { flex: none; white-space: nowrap; }
+  .list { overflow: visible; padding: 16px; }
+}

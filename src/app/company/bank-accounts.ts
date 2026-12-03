@@ -6,6 +6,7 @@ import { BankAccountDialog } from './bank-account-dialog';
 import { CompanyHeader } from './company-header';
 import { BankAccount, formatPixKey, proposalLine } from './company.model';
 import { CompanyService } from './company.service';
+import { revealOnPhone } from '../shared/reveal';
 
 @Component({
   selector: 'app-bank-accounts',
@@ -34,8 +35,9 @@ export class BankAccounts implements OnInit {
     this.load();
   }
 
-  protected select(account: BankAccount): void {
+  protected select(account: BankAccount, panel?: HTMLElement): void {
     this.selectedId.set(account.id);
+    revealOnPhone(panel);
   }
 
   protected openCreate(): void {

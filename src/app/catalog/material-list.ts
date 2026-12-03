@@ -9,6 +9,7 @@ import { CatalogHeader } from './catalog-header';
 import { Material, MaterialPrice, UNIT_SYMBOLS, packageLabel } from './catalog.model';
 import { CatalogApi } from './catalog.service';
 import { MaterialDialog } from './material-dialog';
+import { revealOnPhone } from '../shared/reveal';
 
 @Component({
   selector: 'app-material-list',
@@ -59,8 +60,9 @@ export class MaterialList {
     this.typing$.next(term.trim());
   }
 
-  protected select(material: Material): void {
+  protected select(material: Material, panel?: HTMLElement): void {
     this.selectedId.set(material.id);
+    revealOnPhone(panel);
   }
 
   protected openCreate(): void {

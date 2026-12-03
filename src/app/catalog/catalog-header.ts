@@ -21,6 +21,11 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
       flex: none;
     }
     nav { display: flex; gap: 28px; }
+    @media (max-width: 900px) {
+      :host { gap: 12px; padding: 20px 16px 0; }
+      nav { gap: 20px; overflow-x: auto; scrollbar-width: none; }
+      a { flex: none; white-space: nowrap; }
+    }
     a {
       font-size: 14px;
       padding-bottom: 12px;

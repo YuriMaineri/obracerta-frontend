@@ -202,3 +202,62 @@ textarea.auto { min-height: 36px; field-sizing: content; resize: none; }
 }
 
 .line-block > .line { grid-template-columns: 14px minmax(0, 1fr) auto auto auto; }
+
+/* Até 900px o editor rola com a página; a barra de salvar fica presa no rodapé. */
+@media (max-width: 900px) {
+  .editor-head { padding: 16px 16px 12px; }
+  .sections { overflow: visible; padding: 0 16px 16px; }
+
+  .section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 18px 0;
+  }
+
+  .narrow { max-width: none; }
+
+  .save-bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    padding: 10px 16px;
+    background: var(--color-bg);
+    box-shadow: 0 -4px 12px rgba(43, 43, 45, 0.08);
+  }
+}
+
+/* Celular: cada linha quebra em duas, com a descrição inteira em cima e os números ou botões embaixo. */
+@media (max-width: 600px) {
+  .line-block > .line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    > textarea { flex: 1 1 calc(100% - 30px); }
+    > .btn-ghost:nth-child(3) { margin-left: 22px; }
+    > .icon-only { margin-left: auto; }
+  }
+
+  .calc-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    margin-left: 8px;
+
+    > select:first-child, > .calc-price { grid-column: 1 / -1; }
+  }
+
+  .line.header-line { display: none; }
+
+  .line.material, .line.price {
+    grid-template-columns: 14px minmax(0, 1fr) minmax(0, 1fr) 36px;
+
+    > :nth-child(2) { grid-column: 2 / 4; }
+    > :nth-child(5) { grid-column: 4; grid-row: 1; }
+    > :nth-child(3) { grid-column: 2; grid-row: 2; }
+    > :nth-child(4) { grid-column: 3; grid-row: 2; }
+  }
+
+  .lines-footer { flex-wrap: wrap; }
+  .internal-note { flex-wrap: wrap; margin-left: 8px; }
+  .lead input { width: 76px; }
+  .detail { grid-template-columns: 76px minmax(0, 1fr); }
+}

@@ -18,6 +18,7 @@ import {
 } from './catalog.model';
 import { CatalogApi } from './catalog.service';
 import { ServiceDialog } from './service-dialog';
+import { revealOnPhone } from '../shared/reveal';
 
 @Component({
   selector: 'app-service-list',
@@ -67,8 +68,9 @@ export class ServiceList {
     this.load();
   }
 
-  protected select(service: ServiceItem): void {
+  protected select(service: ServiceItem, panel?: HTMLElement): void {
     this.selectedId.set(service.id);
+    revealOnPhone(panel);
   }
 
   protected openCreate(): void {

@@ -16,8 +16,8 @@
 
       <div class="cards">
         @for (a of accounts(); track a.id) {
-          <article class="account-card" appBlueprint [class.active]="a.id === selected()?.id" (click)="select(a)"
-                   tabindex="0" (keydown.enter)="select(a)">
+          <article class="account-card" appBlueprint [class.active]="a.id === selected()?.id" (click)="select(a, detail)"
+                   tabindex="0" (keydown.enter)="select(a, detail)">
             <div class="card-head">
               <app-icon name="landmark" [size]="20" />
               <span class="bank">{{ a.bank }}</span>
@@ -36,7 +36,7 @@
     </div>
   </section>
 
-  <aside class="aside">
+  <aside class="aside" #detail>
     @if (selected(); as a) {
       <div class="aside-head">
         <div class="kicker-row">

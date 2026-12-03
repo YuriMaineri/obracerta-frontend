@@ -58,3 +58,12 @@
 
   .muted { font-size: 13px; }
 }
+
+@media (max-width: 900px) {
+  .content { overflow: visible; padding: 16px; }
+  .intro { flex-wrap: wrap; }
+}
+
+@media (max-width: 600px) {
+  .cards { grid-template-columns: minmax(0, 1fr); }
+}

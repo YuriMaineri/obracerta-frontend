@@ -419,3 +419,58 @@ input[type='checkbox'] { width: 16px; height: 16px; accent-color: var(--color-ac
   &[data-status='APPROVED']::before { background: #3f8a5a; }
   &[data-status='REJECTED']::before { background: var(--color-error); }
 }
+
+/*
+ * Celular e tablet em pé (até 900px): a página vira uma coluna, com a lista ou o formulário em cima e o painel
+ * embaixo, e rola inteira em vez de cada painel rolar sozinho. O valor 900px é o mesmo de shared/reveal.ts.
+ */
+@media (max-width: 900px) {
+  .page {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+  }
+
+  .page-main.padded { padding: 20px 16px; }
+
+  .page-title {
+    flex-wrap: wrap;
+    gap: 10px 12px;
+
+    h1 { font-size: 30px; }
+  }
+
+  .aside {
+    border-left: 0;
+    border-top: 1px solid var(--color-divider);
+    overflow: visible;
+  }
+
+  .aside-head { padding: 20px 16px; .title { font-size: 26px; } }
+  .aside-body { overflow: visible; padding: 4px 16px 20px; }
+  .aside-actions { flex-wrap: wrap; padding: 16px; }
+  .aside-empty, .empty { padding: 32px 16px; }
+
+  .dialog-body { padding: 16px; }
+  .dialog-footer { padding: 12px 16px; flex-wrap: wrap; }
+}
+
+/* Celular (até 600px): uma coluna nos formulários, campos que o dedo acerta e tabelas só com o essencial. */
+@media (max-width: 600px) {
+  .form-grid, .form-grid.address { grid-template-columns: minmax(0, 1fr); }
+
+  /* Com menos de 16px o iPhone dá zoom ao tocar no campo. */
+  .input, input:not([type='checkbox']):not([type='radio']):not([type='file']), select, textarea {
+    font-size: 16px;
+  }
+
+  .input, input:not([type='checkbox']):not([type='radio']):not([type='file']), select { min-height: 40px; }
+
+  .seg { flex-wrap: wrap; max-width: 100%; }
+
+  .table {
+    th, td { padding-left: 10px; padding-right: 10px; }
+    td:not(.numeric) { white-space: normal; }
+  }
+}

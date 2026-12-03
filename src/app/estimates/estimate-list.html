@@ -36,7 +36,7 @@
           </thead>
           <tbody>
             @for (e of estimates(); track e.id) {
-              <tr class="selectable" [class.selected]="e.id === selected()?.id" (click)="select(e)" (dblclick)="open(e)">
+              <tr class="selectable" [class.selected]="e.id === selected()?.id" (click)="select(e, detail)" (dblclick)="open(e)">
                 <td class="numeric">{{ e.number }}</td>
                 <td>
                   <div class="two-lines">
@@ -61,7 +61,7 @@
     </div>
   </section>
 
-  <aside class="aside">
+  <aside class="aside" #detail>
     @if (selected(); as e) {
       <div class="aside-head">
         <div class="kicker-row">

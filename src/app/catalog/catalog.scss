@@ -83,3 +83,25 @@
 }
 
 .proposal-text { font-size: 14px; line-height: 1.5; white-space: pre-line; }
+
+@media (max-width: 900px) {
+  .content { padding: 20px 16px; }
+
+  .toolbar {
+    flex-wrap: wrap;
+
+    .search { flex-basis: 100%; max-width: none; }
+    select { flex: 1; width: auto; }
+  }
+}
+
+/* Tablet em pé: a tabela de serviços já não cabe com o Rendimento, que aparece na ficha logo abaixo. */
+@media (max-width: 900px) {
+  .table.services :is(th, td):nth-child(3) { display: none; }
+}
+
+/* Celular: a tabela fica com o nome e o valor; o resto está na ficha logo abaixo. */
+@media (max-width: 600px) {
+  .table.services :is(th, td):is(:nth-child(2), :nth-child(3)),
+  .table.materials :is(th, td):is(:nth-child(2), :nth-child(4), :nth-child(5)) { display: none; }
+}

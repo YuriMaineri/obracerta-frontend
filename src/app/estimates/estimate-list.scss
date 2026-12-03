@@ -31,3 +31,12 @@
 }
 
 .pdf-actions { display: flex; gap: 8px; margin-top: 6px; .btn { height: 34px; } }
+
+/* Celular: busca numa linha e filtros na outra; tabela sem Emissão e Status, que aparecem na ficha logo abaixo. */
+@media (max-width: 600px) {
+  .filters { flex-wrap: wrap; }
+  .search { flex-basis: 100%; }
+  .seg { flex: 1 1 100%; }
+  .seg button { flex: 1 1 auto; justify-content: center; padding: 7px 6px; font-size: 12px; }
+  .table :is(th, td):is(:nth-child(3), :nth-child(4)) { display: none; }
+}

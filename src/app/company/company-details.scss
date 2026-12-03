@@ -98,3 +98,27 @@
 .factors { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .example-total { font-family: var(--font-heading); font-weight: 600; font-size: 34px; line-height: 1; }
 .ex-row { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; .muted { font-size: 13px; } }
+
+/* Até 900px: título da seção em cima dos campos, a página rola inteira e o botão de salvar fica no rodapé. */
+@media (max-width: 900px) {
+  .sections { overflow: visible; padding: 0 16px; }
+  .section { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 18px 0; }
+
+  .save-bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    padding: 10px 16px;
+    background: var(--color-bg);
+    box-shadow: 0 -4px 12px rgba(43, 43, 45, 0.08);
+  }
+
+  .preview-body { padding: 16px; }
+  .logo-footer { padding: 16px; }
+  .logo-actions { flex-wrap: wrap; }
+}
+
+@media (max-width: 600px) {
+  .factors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .preview-top { flex-wrap: wrap; }
+}

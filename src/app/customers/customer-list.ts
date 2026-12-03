@@ -11,6 +11,7 @@ import { CustomerDialog } from './customer-dialog';
 import { CustomerService } from './customer.service';
 import { EstimateSummary, STATUS_LABELS, formatDate, formatMoney } from '../estimates/estimate.model';
 import { EstimateService } from '../estimates/estimate.service';
+import { revealOnPhone } from '../shared/reveal';
 
 type TypeFilter = 'ALL' | PersonType;
 
@@ -127,8 +128,9 @@ export class CustomerList {
     this.reload$.next();
   }
 
-  protected select(customer: Customer): void {
+  protected select(customer: Customer, panel?: HTMLElement): void {
     this.selectedId.set(customer.id);
+    revealOnPhone(panel);
   }
 
   protected openCreate(): void {
